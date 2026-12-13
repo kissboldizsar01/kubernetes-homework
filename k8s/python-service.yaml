@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: cpawuc
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - port: 8090
+      targetPort: 5000
