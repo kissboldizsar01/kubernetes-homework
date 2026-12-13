@@ -3,4 +3,4 @@ __pycache__/
 .venv/
 .env
 .vscode/
-.idea/
+.idea/nginx/nginx.local.conf
