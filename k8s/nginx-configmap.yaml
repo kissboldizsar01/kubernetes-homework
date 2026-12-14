@@ -5,90 +5,93 @@ metadata:
   namespace: cpawuc
 data:
   nginx.conf: |
-    user  nginx;
-    worker_processes  1;
-    pid  /var/run/nginx.pid;
-    
-    events { worker_connections 1024; }
-    
-    http {
-        include       /etc/nginx/mime.types;
-        default_type  application/octet-stream;
-        access_log    /dev/stdout;
-        error_log     /dev/stderr warn;
-    
-        upstream python_backend {
-            server python-backend:8090;   # Kubernetes Service DNS-név
+user  nginx;
+worker_processes  1;
+pid  /var/run/nginx.pid;
+
+events { worker_connections 1024; }
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+    access_log    /dev/stdout;
+    error_log     /dev/stderr warn;
+
+    upstream python_backend {
+        server python-backend:8090;   # Kubernetes Service DNS-név
+    }
+
+    server {
+        listen 80;
+        root   /usr/share/nginx/html;
+        index  index.html;
+
+        location / {
+            try_files $uri $uri/ =404;
         }
-    
-        server {
-            listen 80;
-            root   /usr/share/nginx/html;
-            index  index.html;
-    
-            location / {
-                try_files $uri $uri/ =404;
-            }
-    
-            location /api/ {
-                proxy_pass         http://python_backend;
-                proxy_set_header   Host $host;
-                proxy_set_header   X-Real-IP $remote_addr;
-                proxy_read_timeout 30s;       # a compute max. 15 s
-            }
-    
-            location = /health {
-                proxy_pass         http://python_backend;
-                proxy_set_header   Host $host;
-            }
+
+        location /api/ {
+            proxy_pass         http://python_backend;
+            proxy_set_header   Host $host;
+            proxy_set_header   X-Real-IP $remote_addr;
+            proxy_read_timeout 30s;       # a compute max. 15 s
         }
-    }  index.html: |
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <title>Kubernetes homework</title>
-      <style>
-        body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
-        button { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.5rem 1rem; }
-        pre { background: #f4f4f4; padding: 1rem; min-height: 8rem; white-space: pre-wrap; }
-      </style>
-    </head>
-    <body>
-      <h1>Kubernetes homework</h1>
-      <p>Two-tier web application: Nginx frontend + Python backend.</p>
-    
-      <button onclick="call('/api/message')">Get message</button>
-      <button onclick="call('/api/info')">Get backend info</button>
-      <button onclick="repeatInfo(10)">Call /api/info x10</button>
-      <br>
-      <label>Compute seconds:
-        <input id="secs" type="number" value="5" min="1" max="15" style="width:4rem">
-      </label>
-      <button onclick="compute()">Run CPU-intensive calculation</button>
-    
-      <h3>Response</h3>
-      <pre id="out">Click a button...</pre>
-    
-      <script>
-        const out = document.getElementById('out');
-        async function call(path) {
-          out.textContent = 'Loading ' + path + ' ...';
-          try {
-            const r = await fetch(path);
-            out.textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(await r.json(), null, 2);
-          } catch (e) { out.textContent = 'Error: ' + e; }
+
+        location = /health {
+            proxy_pass         http://python_backend;
+            proxy_set_header   Host $host;
         }
-        function compute() { call('/api/compute?seconds=' + document.getElementById('secs').value); }
-        async function repeatInfo(n) {
-          out.textContent = '';
-          for (let i = 1; i <= n; i++) {
-            try {
-              const d = await (await fetch('/api/info')).json();
-              out.textContent += i + ': ' + d.hostname + ' (v' + d.version + ')\n';
-            } catch (e) { out.textContent += i + ': error ' + e + '\n'; }
-          }
-        }
-      </script>
-    </body>
-    </html>
+    }
+}
+s/^/    /
+  index.html: |
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes homework</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    button { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.5rem 1rem; }
+    pre { background: #f4f4f4; padding: 1rem; min-height: 8rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p>Two-tier web application: Nginx frontend + Python backend.</p>
+
+  <button onclick="call('/api/message')">Get message</button>
+  <button onclick="call('/api/info')">Get backend info</button>
+  <button onclick="repeatInfo(10)">Call /api/info x10</button>
+  <br>
+  <label>Compute seconds:
+    <input id="secs" type="number" value="5" min="1" max="15" style="width:4rem">
+  </label>
+  <button onclick="compute()">Run CPU-intensive calculation</button>
+
+  <h3>Response</h3>
+  <pre id="out">Click a button...</pre>
+
+  <script>
+    const out = document.getElementById('out');
+    async function call(path) {
+      out.textContent = 'Loading ' + path + ' ...';
+      try {
+        const r = await fetch(path);
+        out.textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(await r.json(), null, 2);
+      } catch (e) { out.textContent = 'Error: ' + e; }
+    }
+    function compute() { call('/api/compute?seconds=' + document.getElementById('secs').value); }
+    async function repeatInfo(n) {
+      out.textContent = '';
+      for (let i = 1; i <= n; i++) {
+        try {
+          const d = await (await fetch('/api/info')).json();
+          out.textContent += i + ': ' + d.hostname + ' (v' + d.version + ')\n';
+        } catch (e) { out.textContent += i + ': error ' + e + '\n'; }
+      }
+    }
+  </script>
+</body>
+</html>
+s/^/    /
