@@ -1,0 +1,13 @@
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl get all -n cpawuc -o wide
+NAME                                  READY   STATUS    RESTARTS   AGE   IP             NODE     NOMINATED NODE   READINESS GATES
+pod/python-backend-5fc8b996f7-gz9hp   1/1     Running   0          20m   10.244.3.126   node-3   <none>           <none>
+pod/python-backend-5fc8b996f7-wgmh6   1/1     Running   0          20m   10.244.1.218   node-1   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/python-backend   ClusterIP   10.105.162.66   <none>        8090/TCP   20m   app=python-backend
+
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                                        SELECTOR
+deployment.apps/python-backend   2/2     2            2           20m   python-backend   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-backend
+
+NAME                                        DESIRED   CURRENT   READY   AGE   CONTAINERS       IMAGES                                        SELECTOR
+replicaset.apps/python-backend-5fc8b996f7   2         2         2       20m   python-backend   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-backend,pod-template-hash=5fc8b996f7
