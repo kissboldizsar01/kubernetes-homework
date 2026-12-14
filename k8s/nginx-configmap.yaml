@@ -1,4 +1,4 @@
-]633;E;{\x0acat <<'EOF'\x0aapiVersion: v1\x0akind: ConfigMap\x0ametadata:\x0aname: nginx-config\x0anamespace: cpawuc\x0adata:\x0anginx.conf: |\x0aEOF\x0ased 's/\\r$//\x3b s/^/    /' nginx/nginx.conf\x3b echo "  index.html: |"\x3b sed 's/\\r$//\x3b s/^/    /' nginx/index.html\x3b } > k8s/nginx-configmap.yaml;f4a55723-805e-4943-a079-bffed4e19b0d]633;CapiVersion: v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-config

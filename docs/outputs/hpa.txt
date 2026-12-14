@@ -1,0 +1,184 @@
+min replicas:
+
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl apply -f k8s/python-hpa.yaml
+horizontalpodautoscaler.autoscaling/python-hpa created
+kube@jump:~/work/cpawuc/kubernetes-homework$ sleep 60
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl get hpa -n cpawuc
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 11%/50%   2         5         2          2m38s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl get pods -n cpawuc
+NAME                                    READY   STATUS    RESTARTS   AGE
+python-backend-5fc8b996f7-gz9hp         1/1     Running   0          23h
+python-backend-5fc8b996f7-wgmh6         1/1     Running   0          23h
+python-load-generator-d966c5d49-tmxkp   1/1     Running   0          5m42s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl describe hpa python-hpa -n cpawuc
+Name:                                                  python-hpa
+Namespace:                                             cpawuc
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 14 Dec 2026 22:13:55 +0000
+Reference:                                             Deployment/python-backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  15% (15m) / 50%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:           <none>
+kube@jump:~/work/cpawuc/kubernetes-homework$
+
+high:
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl get pods -n cpawuc | tee ~/work/cpawuc/outputs/12-pods-at-peak.txt
+tee: /home/kube/work/cpawuc/outputs/12-pods-at-peak.txt: No such file or directory
+NAME                                     READY   STATUS    RESTARTS   AGE
+python-backend-5fc8b996f7-gz9hp          1/1     Running   0          23h
+python-backend-5fc8b996f7-j4zk8          1/1     Running   0          29s
+python-backend-5fc8b996f7-mjw89          1/1     Running   0          47s
+python-backend-5fc8b996f7-rnc69          1/1     Running   0          47s
+python-backend-5fc8b996f7-wgmh6          1/1     Running   0          23h
+python-load-generator-85486fd8fd-g2dkc   1/1     Running   0          75s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl top pods -n cpawuc | tee ~/work/cpawuc/outputs/13-top-at-peak.txt
+tee: /home/kube/work/cpawuc/outputs/13-top-at-peak.txt: No such file or directory
+NAME                                     CPU(cores)   MEMORY(bytes)
+python-backend-5fc8b996f7-gz9hp          445m         27Mi
+python-backend-5fc8b996f7-j4zk8          316m         27Mi
+python-backend-5fc8b996f7-mjw89          440m         28Mi
+python-backend-5fc8b996f7-rnc69          352m         27Mi
+python-backend-5fc8b996f7-wgmh6          444m         27Mi
+python-load-generator-85486fd8fd-g2dkc   3m           29Mi
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl describe hpa python-hpa -n cpawuc | tee ~/work/cpawuc/outputs/14-describe-hpa-peak.txt
+tee: /home/kube/work/cpawuc/outputs/14-describe-hpa-peak.txt: No such file or directory
+Name:                                                  python-hpa
+Namespace:                                             cpawuc
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 14 Dec 2026 22:13:55 +0000
+Reference:                                             Deployment/python-backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  416% (416m) / 50%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       5 current / 5 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  64s   horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  48s   horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+kube@jump:~/work/cpawuc/kubernetes-homework$
+
+scale down:
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl get pods -n cpawuc | tee ~/work/cpawuc/outputs/16-pods-after-scale-down.txt
+tee: /home/kube/work/cpawuc/outputs/16-pods-after-scale-down.txt: No such file or directory
+NAME                                     READY   STATUS    RESTARTS   AGE
+python-backend-5fc8b996f7-rnc69          1/1     Running   0          8m38s
+python-backend-5fc8b996f7-wgmh6          1/1     Running   0          23h
+python-load-generator-5688797d6c-gsqk8   1/1     Running   0          6m33s
+kube@jump:~/work/cpawuc/kubernetes-homework$
+
+kube@jump:~/work/cpawuc$ kubectl describe hpa -n cpawuc
+Name:                                                  python-hpa
+Namespace:                                             cpawuc
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 14 Dec 2026 22:13:55 +0000
+Reference:                                             Deployment/python-backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  26% (26m) / 50%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  13m    horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  13m    horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  6m14s  horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal  SuccessfulRescale  5m59s  horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+kube@jump:~/work/cpawuc$
+
+kube@jump:~$ cd work/cpawuc/kubernetes-homework/
+kube@jump:~/work/cpawuc/kubernetes-homework$ while true; do echo "$(date +%T) $(kubectl get hpa python-hpa -n cpawuc --no-headers)"; sleep 10; done | tee ~/work/cpawuc/outputs/11-hpa-B-scale-up.txt
+tee: /home/kube/work/cpawuc/outputs/11-hpa-B-scale-up.txt: No such file or directory
+22:19:40 python-hpa   Deployment/python-backend   cpu: 23%/50%   2     5     2     5m45s
+22:19:50 python-hpa   Deployment/python-backend   cpu: 17%/50%   2     5     2     5m55s
+22:20:00 python-hpa   Deployment/python-backend   cpu: 13%/50%   2     5     2     6m6s
+22:20:11 python-hpa   Deployment/python-backend   cpu: 13%/50%   2     5     2     6m16s
+22:20:21 python-hpa   Deployment/python-backend   cpu: 17%/50%   2     5     2     6m26s
+22:20:31 python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     6m36s
+22:20:41 python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     6m46s
+22:20:51 python-hpa   Deployment/python-backend   cpu: 16%/50%   2     5     2     6m57s
+22:21:02 python-hpa   Deployment/python-backend   cpu: 167%/50%   2     5     2     7m7s
+22:21:12 python-hpa   Deployment/python-backend   cpu: 167%/50%   2     5     2     7m17s
+22:21:22 python-hpa   Deployment/python-backend   cpu: 443%/50%   2     5     4     7m27s
+22:21:32 python-hpa   Deployment/python-backend   cpu: 424%/50%   2     5     5     7m37s
+22:21:42 python-hpa   Deployment/python-backend   cpu: 424%/50%   2     5     5     7m47s
+22:21:52 python-hpa   Deployment/python-backend   cpu: 399%/50%   2     5     5     7m57s
+22:22:02 python-hpa   Deployment/python-backend   cpu: 416%/50%   2     5     5     8m7s
+22:22:12 python-hpa   Deployment/python-backend   cpu: 416%/50%   2     5     5     8m18s
+22:22:23 python-hpa   Deployment/python-backend   cpu: 383%/50%   2     5     5     8m28s
+22:22:33 python-hpa   Deployment/python-backend   cpu: 359%/50%   2     5     5     8m38s
+22:22:43 python-hpa   Deployment/python-backend   cpu: 359%/50%   2     5     5     8m48s
+22:22:53 python-hpa   Deployment/python-backend   cpu: 356%/50%   2     5     5     8m58s
+^C
+kube@jump:~/work/cpawuc/kubernetes-homework$ while true; do echo "$(date +%T) $(kubectl get hpa python-hpa -n cpawuc --no-headers)"; sleep 10; done | tee ~/work/cpawuc/outputs/15-hpa-C-scale-down.txt
+tee: /home/kube/work/cpawuc/outputs/15-hpa-C-scale-down.txt: No such file or directory
+22:23:14 python-hpa   Deployment/python-backend   cpu: 418%/50%   2     5     5     9m19s
+22:23:24 python-hpa   Deployment/python-backend   cpu: 359%/50%   2     5     5     9m30s
+22:23:35 python-hpa   Deployment/python-backend   cpu: 152%/50%   2     5     5     9m40s
+22:23:45 python-hpa   Deployment/python-backend   cpu: 152%/50%   2     5     5     9m50s
+22:23:55 python-hpa   Deployment/python-backend   cpu: 27%/50%   2     5     5     10m
+22:24:05 python-hpa   Deployment/python-backend   cpu: 16%/50%   2     5     5     10m
+22:24:15 python-hpa   Deployment/python-backend   cpu: 16%/50%   2     5     5     10m
+22:24:25 python-hpa   Deployment/python-backend   cpu: 6%/50%   2     5     5     10m
+22:24:35 python-hpa   Deployment/python-backend   cpu: 11%/50%   2     5     5     10m
+22:24:45 python-hpa   Deployment/python-backend   cpu: 11%/50%   2     5     5     10m
+22:24:56 python-hpa   Deployment/python-backend   cpu: 2%/50%   2     5     5     11m
+22:25:06 python-hpa   Deployment/python-backend   cpu: 15%/50%   2     5     5     11m
+22:25:16 python-hpa   Deployment/python-backend   cpu: 15%/50%   2     5     5     11m
+22:25:26 python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     5     11m
+22:25:36 python-hpa   Deployment/python-backend   cpu: 5%/50%   2     5     5     11m
+22:25:46 python-hpa   Deployment/python-backend   cpu: 5%/50%   2     5     5     11m
+22:25:56 python-hpa   Deployment/python-backend   cpu: 6%/50%   2     5     5     12m
+22:26:07 python-hpa   Deployment/python-backend   cpu: 8%/50%   2     5     5     12m
+22:26:17 python-hpa   Deployment/python-backend   cpu: 8%/50%   2     5     5     12m
+22:26:27 python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     12m
+22:26:37 python-hpa   Deployment/python-backend   cpu: 11%/50%   2     5     5     12m
+22:26:47 python-hpa   Deployment/python-backend   cpu: 11%/50%   2     5     5     12m
+22:26:57 python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     5     13m
+22:27:07 python-hpa   Deployment/python-backend   cpu: 14%/50%   2     5     5     13m
+22:27:18 python-hpa   Deployment/python-backend   cpu: 13%/50%   2     5     5     13m
+22:27:28 python-hpa   Deployment/python-backend   cpu: 13%/50%   2     5     5     13m
+22:27:38 python-hpa   Deployment/python-backend   cpu: 5%/50%   2     5     5     13m
+22:27:48 python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     13m
+22:27:58 python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     14m
+22:28:08 python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     14m
+22:28:18 python-hpa   Deployment/python-backend   cpu: 10%/50%   2     5     5     14m
+22:28:29 python-hpa   Deployment/python-backend   cpu: 10%/50%   2     5     5     14m
+22:28:39 python-hpa   Deployment/python-backend   cpu: 8%/50%   2     5     5     14m
+22:28:49 python-hpa   Deployment/python-backend   cpu: 12%/50%   2     5     3     14m
+22:28:59 python-hpa   Deployment/python-backend   cpu: 12%/50%   2     5     3     15m
+22:29:09 python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     15m
+22:29:19 python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     15m
+22:29:30 python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     15m
+22:29:40 python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     15m
+22:29:50 python-hpa   Deployment/python-backend   cpu: 32%/50%   2     5     2     15m
+22:30:00 python-hpa   Deployment/python-backend   cpu: 32%/50%   2     5     2     16m
+^C
+kube@jump:~/work/cpawuc/kubernetes-homework$
