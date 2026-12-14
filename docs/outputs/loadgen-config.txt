@@ -1,0 +1,111 @@
+low:
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl apply -f k8s/experiments/load-low.yaml
+configmap/load-generator-config created
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl apply -f k8s/load-generator-deployment.yaml
+deployment.apps/python-load-generator created
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl rollout status deployment/python-load-generator -n cpawuc
+deployment "python-load-generator" successfully rolled out
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:02:12,390 INFO Load generator started: url=http://python-backend:8090/api/compute interval=15.0s duration=1.0s concurrency=1
+2026-12-14 12:02:12,391 INFO batch 1: sending 1 requests
+2026-12-14 12:02:13,487 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=1.01s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:02:12,391 INFO batch 1: sending 1 requests
+2026-12-14 12:02:13,487 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=1.01s
+2026-12-14 12:02:28,488 INFO batch 2: sending 1 requests
+2026-12-14 12:02:29,544 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=1.05s
+2026-12-14 12:02:44,544 INFO batch 3: sending 1 requests
+2026-12-14 12:02:45,556 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=1.01s
+2026-12-14 12:03:00,557 INFO batch 4: sending 1 requests
+2026-12-14 12:03:01,576 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=1.02s
+2026-12-14 12:03:16,577 INFO batch 5: sending 1 requests
+2026-12-14 12:03:17,584 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=1.01s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl top pods -n cpawuc
+NAME                                     CPU(cores)   MEMORY(bytes)
+python-backend-5fc8b996f7-gz9hp          45m          27Mi
+python-backend-5fc8b996f7-wgmh6          1m           27Mi
+python-load-generator-86cd6b95f6-sztbz   1m           27Mi
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl top pods -n cpawuc
+NAME                                     CPU(cores)   MEMORY(bytes)
+python-backend-5fc8b996f7-gz9hp          33m          27Mi
+python-backend-5fc8b996f7-wgmh6          1m           27Mi
+python-load-generator-86cd6b95f6-sztbz   1m           27Mi
+kube@jump:~/work/cpawuc/kubernetes-homework$
+
+medium:
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl apply -f k8s/experiments/load-medium.yaml
+configmap/load-generator-config configured
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl rollout restart deployment/python-load-generator -n cpawuc
+deployment.apps/python-load-generator restarted
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl rollout status deployment/python-load-generator -n cpawuc
+deployment "python-load-generator" successfully rolled out
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:07:53,846 INFO batch 1: sending 1 requests
+2026-12-14 12:07:56,878 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.03s
+2026-12-14 12:08:01,885 INFO batch 2: sending 1 requests
+2026-12-14 12:08:04,944 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.06s
+2026-12-14 12:08:09,945 INFO batch 3: sending 1 requests
+2026-12-14 12:08:12,982 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=3.04s
+2026-12-14 12:08:17,983 INFO batch 4: sending 1 requests
+2026-12-14 12:08:20,994 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=3.01s
+2026-12-14 12:08:25,995 INFO batch 5: sending 1 requests
+2026-12-14 12:08:29,010 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=3.01s
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --head=-3
+error: unknown flag: --head
+See 'kubectl logs --help' for usage.
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --head=3
+error: unknown flag: --head
+See 'kubectl logs --help' for usage.
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:08:53,054 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.01s
+2026-12-14 12:08:58,057 INFO batch 9: sending 1 requests
+2026-12-14 12:09:01,063 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.01s
+2026-12-14 12:09:06,066 INFO batch 10: sending 1 requests
+2026-12-14 12:09:09,074 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.01s
+2026-12-14 12:09:14,081 INFO batch 11: sending 1 requests
+2026-12-14 12:09:17,099 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=3.01s
+2026-12-14 12:09:22,101 INFO batch 12: sending 1 requests
+2026-12-14 12:09:25,143 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=3.04s
+2026-12-14 12:09:30,150 INFO batch 13: sending 1 requests
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl top pods -n cpawuc
+NAME                                     CPU(cores)   MEMORY(bytes)
+python-backend-5fc8b996f7-gz9hp          218m         27Mi
+python-backend-5fc8b996f7-wgmh6          1m           27Mi
+python-load-generator-5ff4998ccd-rcftw   1m           27Mi
+kube@jump:~/work/cpawuc/kubernetes-homework$
+
+high:
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl apply -f k8s/experiments/load-high.yaml
+configmap/load-generator-config configured
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl rollout restart deployment/python-load-generator -n cpawuc
+deployment.apps/python-load-generator restarted
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl rollout status deployment/python-load-generator -n cpawuc
+deployment "python-load-generator" successfully rolled out
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:14:39,510 INFO request=4 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.03s
+2026-12-14 12:14:39,553 INFO request=2 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.16s
+2026-12-14 12:14:39,569 INFO request=6 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.09s
+2026-12-14 12:14:39,586 INFO request=1 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.20s
+2026-12-14 12:14:39,595 INFO request=0 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.21s
+2026-12-14 12:14:39,603 INFO request=7 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.12s
+2026-12-14 12:14:39,604 INFO request=9 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.12s
+2026-12-14 12:14:39,790 INFO request=8 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.31s
+2026-12-14 12:14:39,898 INFO request=5 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.42s
+2026-12-14 12:14:40,902 INFO batch 2: sending 10 requests
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl logs deploy/python-load-generator -n cpawuc --tail=10
+2026-12-14 12:16:10,145 INFO request=5 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.04s
+2026-12-14 12:16:10,148 INFO request=2 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.06s
+2026-12-14 12:16:10,227 INFO request=7 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.12s
+2026-12-14 12:16:10,228 INFO request=9 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.10s
+2026-12-14 12:16:10,241 INFO request=0 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.16s
+2026-12-14 12:16:10,242 INFO request=1 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.16s
+2026-12-14 12:16:10,342 INFO request=4 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.24s
+2026-12-14 12:16:10,378 INFO request=8 status=200 backend=python-backend-5fc8b996f7-wgmh6 took=10.26s
+2026-12-14 12:16:10,444 INFO request=6 status=200 backend=python-backend-5fc8b996f7-gz9hp took=10.34s
+2026-12-14 12:16:11,445 INFO batch 10: sending 10 requests
+kube@jump:~/work/cpawuc/kubernetes-homework$ kubectl top pods -n cpawuc
+NAME                                     CPU(cores)   MEMORY(bytes)
+python-backend-5fc8b996f7-gz9hp          442m         27Mi
+python-backend-5fc8b996f7-wgmh6          456m         27Mi
+python-load-generator-6dbf96d896-5q7ps   3m           28Mi
+kube@jump:~/work/cpawuc/kubernetes-homework$
