@@ -1,0 +1,38 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Wed, 16 Dec 2026 15:53:39 GMT
+Content-Type: text/html
+Content-Length: 1748
+Last-Modified: Wed, 16 Dec 2026 15:40:56 GMT
+Connection: keep-alive
+ETag: "6b22b108-6d4"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes homework</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    button { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.5rem 1rem; }
+    pre { background: #f4f4f4; padding: 1rem; min-height: 8rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework - updated page</h1>
+  <p>Two-tier web application: Nginx frontend + Python backend.</p>
+
+  <button onclick="call('/api/message')">Get message</button>
+  <button onclick="call('/api/info')">Get backend info</button>
+  <button onclick="repeatInfo(10)">Call /api/info x10</button>
+  <br>
+  <label>Compute seconds:
+  <title>Kubernetes homework</title>
+    button { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.5rem 1rem; }
+  <h1>Kubernetes homework - updated page</h1>
+  <button onclick="call('/api/message')">Get message</button>
+  <button onclick="call('/api/info')">Get backend info</button>
+  <button onclick="repeatInfo(10)">Call /api/info x10</button>
+  <button onclick="compute()">Run CPU-intensive calculation</button>
+  <pre id="out">Click a button...</pre>

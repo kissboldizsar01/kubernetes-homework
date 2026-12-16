@@ -1,0 +1,5 @@
+NAME                                     READY   STATUS    RESTARTS   AGE    IP             NODE     NOMINATED NODE   READINESS GATES
+nginx-frontend-556d57f6cf-qxf2g          1/1     Running   0          4m7s   10.244.1.160   node-1   <none>           <none>
+python-backend-5fc8b996f7-b2vtt          0/1     Pending   0          4m7s   <none>         <none>   <none>           <none>
+python-backend-5fc8b996f7-v8nvn          0/1     Pending   0          4m7s   <none>         <none>   <none>           <none>
+python-load-generator-7c69899b9c-rnxs4   1/1     Running   0          4m7s   10.244.2.83    node-2   <none>           <none>

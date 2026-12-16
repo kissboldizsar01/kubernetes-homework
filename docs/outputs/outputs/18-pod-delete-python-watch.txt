@@ -1,0 +1,12 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-5fc8b996f7-rnc69   1/1     Running   0          44m
+python-backend-5fc8b996f7-wgmh6   1/1     Running   0          24h
+python-backend-5fc8b996f7-rnc69   1/1     Terminating   0          45m
+python-backend-5fc8b996f7-n79ts   0/1     Pending       0          0s
+python-backend-5fc8b996f7-n79ts   0/1     Pending       0          0s
+python-backend-5fc8b996f7-n79ts   0/1     ContainerCreating   0          1s
+python-backend-5fc8b996f7-rnc69   0/1     Terminating         0          45m
+python-backend-5fc8b996f7-rnc69   0/1     Terminating         0          45m
+python-backend-5fc8b996f7-rnc69   0/1     Terminating         0          45m
+python-backend-5fc8b996f7-n79ts   0/1     Running             0          3s
+python-backend-5fc8b996f7-n79ts   1/1     Running             0          7s

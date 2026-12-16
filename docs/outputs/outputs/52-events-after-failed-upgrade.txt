@@ -1,0 +1,25 @@
+8m35s       Normal    ScalingReplicaSet              deployment/python-load-generator              Scaled up replica set python-load-generator-7c69899b9c to 1 from 0
+8m35s       Normal    SuccessfulDelete               replicaset/python-load-generator-57dcf75bcd   Deleted pod: python-load-generator-57dcf75bcd-7gqxs
+8m35s       Normal    ScalingReplicaSet              deployment/python-load-generator              Scaled down replica set python-load-generator-57dcf75bcd to 0 from 1
+8m34s       Normal    SuccessfulCreate               replicaset/python-load-generator-7c69899b9c   Created pod: python-load-generator-7c69899b9c-82r6l
+8m34s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-vpr5n
+8m34s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-ll9tz
+8m34s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-kbf6p
+8m25s       Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-7p4tb
+8m25s       Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-qkmqv
+8m8s        Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-4gfs8
+8m          Normal    Created                        pod/python-backend-5fc8b996f7-4gfs8           Created container: python-backend
+8m          Normal    Pulled                         pod/python-backend-5fc8b996f7-4gfs8           Container image "ghcr.io/kissboldizsar01/python-homework:1.0" already present on machine
+7m59s       Normal    Started                        pod/python-backend-5fc8b996f7-4gfs8           Started container python-backend
+5m30s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-qkmqv
+5m30s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-7p4tb
+5m30s       Normal    SuccessfulDelete               replicaset/python-backend-5fc8b996f7          Deleted pod: python-backend-5fc8b996f7-4gfs8
+5m30s       Normal    ScalingReplicaSet              deployment/python-backend                     Scaled down replica set python-backend-5fc8b996f7 to 2 from 5
+5m30s       Normal    Killing                        pod/python-backend-5fc8b996f7-4gfs8           Stopping container python-backend
+5m21s       Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-m7r24
+5m21s       Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-6p84n
+5m21s       Normal    ScalingReplicaSet              deployment/python-backend                     Scaled up replica set python-backend-5fc8b996f7 to 4 from 2
+5m21s       Normal    SuccessfulRescale              horizontalpodautoscaler/python-hpa            New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m6s        Normal    SuccessfulRescale              horizontalpodautoscaler/python-hpa            New size: 5; reason: cpu resource utilization (percentage of request) above target
+5m6s        Normal    SuccessfulCreate               replicaset/python-backend-5fc8b996f7          Created pod: python-backend-5fc8b996f7-tmpb8
+5m6s        Normal    ScalingReplicaSet              deployment/python-backend                     Scaled up replica set python-backend-5fc8b996f7 to 5 from 4

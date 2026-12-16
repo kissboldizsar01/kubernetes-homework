@@ -1,0 +1,1 @@
+2026-12-16 15:41:05,072 INFO Load generator started: url=http://python-backend:8090/api/compute interval=1.0s duration=5.0s concurrency=3

@@ -1,0 +1,6 @@
+release "webapp" uninstalled
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      13d
+NAME     STATUS   AGE
+cpawuc   Active   13d
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION

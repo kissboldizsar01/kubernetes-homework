@@ -1,0 +1,7 @@
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-556d57f6cf-kr67b   1/1     Running   0          37m
+pod/python-backend-5fc8b996f7-58cfx   1/1     Running   0          37m
+pod/python-backend-5fc8b996f7-qj9wq   1/1     Running   0          37m
+
+NAME                                             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 1%/50%   2         5         2          37m

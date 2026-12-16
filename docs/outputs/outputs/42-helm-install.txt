@@ -1,0 +1,14 @@
+>> Release 'webapp' not found in namespace 'cpawuc' -> installing
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 15:40:54 2026
+NAMESPACE: cpawuc
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 15:40:54 2026
+NAMESPACE: cpawuc
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None

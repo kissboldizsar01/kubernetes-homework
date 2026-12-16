@@ -1,0 +1,297 @@
+---
+# Source: cpawuchw/templates/load-generator-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: cpawuc
+data:
+  BACKEND_URL: "http://python-backend:8090"
+  REQUEST_INTERVAL: "1"
+  COMPUTE_DURATION: "5"
+  CONCURRENT_REQUESTS: "3"
+---
+# Source: cpawuchw/templates/nginx-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: cpawuc
+data:
+  nginx.conf: |
+    user  nginx;
+    worker_processes  1;
+    pid  /var/run/nginx.pid;
+    
+    events { worker_connections 1024; }
+    
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+        access_log    /dev/stdout;
+        error_log     /dev/stderr warn;
+    
+        upstream python_backend {
+            server python-backend:8090;   # Kubernetes Service DNS-név
+        }
+    
+        server {
+            listen 80;
+            root   /usr/share/nginx/html;
+            index  index.html;
+    
+            location / {
+                try_files $uri $uri/ =404;
+            }
+    
+            location /api/ {
+                proxy_pass         http://python_backend;
+                proxy_set_header   Host $host;
+                proxy_set_header   X-Real-IP $remote_addr;
+                proxy_read_timeout 30s;       # a compute max. 15 s
+            }
+    
+            location = /health {
+                proxy_pass         http://python_backend;
+                proxy_set_header   Host $host;
+            }
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kubernetes homework</title>
+      <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+        button { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.5rem 1rem; }
+        pre { background: #f4f4f4; padding: 1rem; min-height: 8rem; white-space: pre-wrap; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes homework - updated page</h1>
+      <p>Two-tier web application: Nginx frontend + Python backend.</p>
+    
+      <button onclick="call('/api/message')">Get message</button>
+      <button onclick="call('/api/info')">Get backend info</button>
+      <button onclick="repeatInfo(10)">Call /api/info x10</button>
+      <br>
+      <label>Compute seconds:
+        <input id="secs" type="number" value="5" min="1" max="15" style="width:4rem">
+      </label>
+      <button onclick="compute()">Run CPU-intensive calculation</button>
+    
+      <h3>Response</h3>
+      <pre id="out">Click a button...</pre>
+    
+      <script>
+        const out = document.getElementById('out');
+        async function call(path) {
+          out.textContent = 'Loading ' + path + ' ...';
+          try {
+            const r = await fetch(path);
+            out.textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(await r.json(), null, 2);
+          } catch (e) { out.textContent = 'Error: ' + e; }
+        }
+        function compute() { call('/api/compute?seconds=' + document.getElementById('secs').value); }
+        async function repeatInfo(n) {
+          out.textContent = '';
+          for (let i = 1; i <= n; i++) {
+            try {
+              const d = await (await fetch('/api/info')).json();
+              out.textContent += i + ': ' + d.hostname + ' (v' + d.version + ')\n';
+            } catch (e) { out.textContent += i + ': error ' + e + '\n'; }
+          }
+        }
+      </script>
+    </body>
+    </html>
+---
+# Source: cpawuchw/templates/nginx-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-frontend
+  namespace: cpawuc
+spec:
+  type: NodePort
+  selector:
+    app: nginx-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 31871
+---
+# Source: cpawuchw/templates/python-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: cpawuc
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - port: 8090
+      targetPort: 5000
+---
+# Source: cpawuchw/templates/load-generator-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+  namespace: cpawuc
+  labels:
+    app: python-load-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-load-generator
+  template:
+    metadata:
+      labels:
+        app: python-load-generator
+      annotations:
+        checksum/config: 48d2afbf55214dd2325a511fc484968561c1a7c7ff5084a80b4ccbbee817edf2
+    spec:
+      containers:
+        - name: load-generator
+          image: "ghcr.io/kissboldizsar01/python-homework:1.0"
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_MODE
+              value: "load-generator"
+          envFrom:
+            - configMapRef:
+                name: load-generator-config
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+---
+# Source: cpawuchw/templates/nginx-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+  namespace: cpawuc
+  labels:
+    app: nginx-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-frontend
+  template:
+    metadata:
+      labels:
+        app: nginx-frontend
+      annotations:
+        checksum/config: fdc1e2adc18e2685b830efd713c5f4919ea7007a7d415ee1d09fd664b3bf1f76
+    spec:
+      containers:
+        - name: nginx
+          image: "nginx:1.27-alpine"
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+            - name: nginx-config
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: nginx-config
+---
+# Source: cpawuchw/templates/pyhton-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  namespace: cpawuc
+  labels:
+    app: python-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: python-backend
+  template:
+    metadata:
+      labels:
+        app: python-backend
+    spec:
+      containers:
+        - name: python-backend
+          image: "ghcr.io/kissboldizsar01/python-homework:1.0"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_MODE
+              value: "server"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+---
+# Source: cpawuchw/templates/python-hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: python-hpa
+  namespace: cpawuc
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: python-backend
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50

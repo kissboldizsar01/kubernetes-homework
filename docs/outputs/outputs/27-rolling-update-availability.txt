@@ -1,0 +1,90 @@
+14:41:34 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:35 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:36 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:37 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:38 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:39 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:40 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:41 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:42 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:43 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:44 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:45 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:46 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:47 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:48 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:49 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:50 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:51 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:52 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:53 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:55 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:56 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:57 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:58 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:41:59 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:00 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:01 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:02 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:03 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:04 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:05 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:06 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:07 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:08 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:09 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:10 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:11 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:12 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:13 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:14 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:15 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:16 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:17 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:18 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:19 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:20 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:21 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:22 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:23 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:24 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:25 {"application":"Kubernetes homework","message":"Hello from Python!"}
+14:42:27 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:28 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:29 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:30 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:31 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:32 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:33 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:34 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:35 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:36 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:37 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:38 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:39 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:40 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:41 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:42 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:43 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:44 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:45 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:46 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:47 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:48 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:49 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:50 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:51 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:52 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:53 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:54 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:55 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:56 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:58 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:42:59 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:00 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:01 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:02 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:03 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:04 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:05 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}
+14:43:06 {"application":"Kubernetes homework","message":"Hello from Python v2.0!"}

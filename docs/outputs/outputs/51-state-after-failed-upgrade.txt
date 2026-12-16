@@ -1,0 +1,12 @@
+NAME                                         READY   STATUS    RESTARTS   AGE     IP            NODE     NOMINATED NODE   READINESS GATES
+pod/nginx-frontend-556d57f6cf-kr67b          1/1     Running   0          29m     10.244.3.54   node-3   <none>           <none>
+pod/python-backend-5fc8b996f7-58cfx          1/1     Running   0          29m     10.244.3.55   node-3   <none>           <none>
+pod/python-backend-5fc8b996f7-6p84n          0/1     Pending   0          5m16s   <none>        <none>   <none>           <none>
+pod/python-backend-5fc8b996f7-m7r24          0/1     Pending   0          5m16s   <none>        <none>   <none>           <none>
+pod/python-backend-5fc8b996f7-qj9wq          1/1     Running   0          29m     10.244.2.72   node-2   <none>           <none>
+pod/python-backend-5fc8b996f7-tmpb8          0/1     Pending   0          5m1s    <none>        <none>   <none>           <none>
+pod/python-load-generator-7c69899b9c-82r6l   0/1     Pending   0          8m30s   <none>        <none>   <none>           <none>
+pod/python-load-generator-867fff8958-dmjqm   1/1     Running   0          29m     10.244.2.71   node-2   <none>           <none>
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 384%/50%   2         5         5          29m

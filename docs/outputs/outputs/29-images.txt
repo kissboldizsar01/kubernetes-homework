@@ -1,0 +1,4 @@
+NAME                    IMAGE
+nginx-frontend          nginx:1.27-alpine
+python-backend          ghcr.io/kissboldizsar01/python-homework:2.0
+python-load-generator   ghcr.io/kissboldizsar01/python-homework:2.0

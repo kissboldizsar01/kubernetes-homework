@@ -1,0 +1,15 @@
+>> Release 'webapp' already exists in namespace 'cpawuc' -> upgrading
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 16:18:41 2026
+NAMESPACE: cpawuc
+STATUS: deployed
+REVISION: 6
+TEST SUITE: None
+
+NAME: webapp
+LAST DEPLOYED: Wed Dec 16 16:18:41 2026
+NAMESPACE: cpawuc
+STATUS: deployed
+REVISION: 6
+TEST SUITE: None

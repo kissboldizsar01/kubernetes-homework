@@ -1,0 +1,6 @@
+USER-SUPPLIED VALUES:
+loadGenerator:
+  config:
+    computeDuration: 1
+    concurrentRequests: 1
+    requestInterval: 15

@@ -1,0 +1,1 @@
+deployment "nginx-frontend" successfully rolled out

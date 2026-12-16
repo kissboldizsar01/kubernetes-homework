@@ -1,0 +1,11 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-5f9b9f8b87-4vgkt   1/1     Running   0          8m34s
+nginx-frontend-5f9b9f8b87-4vgkt   1/1     Terminating   0          8m49s
+nginx-frontend-5f9b9f8b87-j57ng   0/1     Pending       0          0s
+nginx-frontend-5f9b9f8b87-j57ng   0/1     Pending       0          1s
+nginx-frontend-5f9b9f8b87-j57ng   0/1     ContainerCreating   0          1s
+nginx-frontend-5f9b9f8b87-4vgkt   0/1     Terminating         0          8m51s
+nginx-frontend-5f9b9f8b87-4vgkt   0/1     Terminating         0          8m52s
+nginx-frontend-5f9b9f8b87-4vgkt   0/1     Terminating         0          8m52s
+nginx-frontend-5f9b9f8b87-j57ng   0/1     Running             0          6s
+nginx-frontend-5f9b9f8b87-j57ng   1/1     Running             0          7s

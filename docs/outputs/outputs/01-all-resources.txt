@@ -1,0 +1,28 @@
+NAME                                         READY   STATUS    RESTARTS   AGE   IP             NODE     NOMINATED NODE   READINESS GATES
+pod/nginx-frontend-5f9b9f8b87-4vgkt          1/1     Running   0          63s   10.244.1.126   node-1   <none>           <none>
+pod/python-backend-5fc8b996f7-rnc69          1/1     Running   0          39m   10.244.4.231   node-4   <none>           <none>
+pod/python-backend-5fc8b996f7-wgmh6          1/1     Running   0          24h   10.244.1.218   node-1   <none>           <none>
+pod/python-load-generator-5688797d6c-gsqk8   1/1     Running   0          37m   10.244.3.74    node-3   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/nginx-frontend   NodePort    10.103.224.132   <none>        80:31871/TCP   18m   app=nginx-frontend
+service/python-backend   ClusterIP   10.105.162.66    <none>        8090/TCP       24h   app=python-backend
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                                        SELECTOR
+deployment.apps/nginx-frontend          1/1     1            1           18m   nginx            nginx:1.27-alpine                             app=nginx-frontend
+deployment.apps/python-backend          2/2     2            2           24h   python-backend   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-backend
+deployment.apps/python-load-generator   1/1     1            1           10h   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator
+
+NAME                                               DESIRED   CURRENT   READY   AGE   CONTAINERS       IMAGES                                        SELECTOR
+replicaset.apps/nginx-frontend-5f9b9f8b87          1         1         1       18m   nginx            nginx:1.27-alpine                             app=nginx-frontend,pod-template-hash=5f9b9f8b87
+replicaset.apps/python-backend-5fc8b996f7          2         2         2       24h   python-backend   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-backend,pod-template-hash=5fc8b996f7
+replicaset.apps/python-load-generator-5688797d6c   1         1         1       37m   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=5688797d6c
+replicaset.apps/python-load-generator-5ff4998ccd   0         0         0       10h   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=5ff4998ccd
+replicaset.apps/python-load-generator-6dbf96d896   0         0         0       10h   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=6dbf96d896
+replicaset.apps/python-load-generator-7ccb76b95c   0         0         0       10h   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=7ccb76b95c
+replicaset.apps/python-load-generator-85486fd8fd   0         0         0       39m   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=85486fd8fd
+replicaset.apps/python-load-generator-86cd6b95f6   0         0         0       10h   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=86cd6b95f6
+replicaset.apps/python-load-generator-d966c5d49    0         0         0       49m   load-generator   ghcr.io/kissboldizsar01/python-homework:1.0   app=python-load-generator,pod-template-hash=d966c5d49
+
+NAME                                             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 19%/50%   2         5         2          46m
