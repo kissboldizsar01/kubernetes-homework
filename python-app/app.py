@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 from flask import Flask, jsonify, request
 
-VERSION = "1.0"
+VERSION = "2.0"
 MAX_COMPUTE_SECONDS = 15
 HOSTNAME = socket.gethostname()  # Kubernetesben a Pod neve
 
@@ -24,7 +24,7 @@ app = Flask(__name__)
 
 @app.route("/api/message")
 def message():
-    return jsonify(message="Hello from Python!", application="Kubernetes homework")
+    return jsonify(message="Hello from Python v2.0!", application="Kubernetes homework")
 
 
 @app.route("/api/info")

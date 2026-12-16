@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: python-backend
-          image: ghcr.io/kissboldizsar01/python-homework:1.0
+          image: ghcr.io/kissboldizsar01/python-homework:2.0
           ports:
             - containerPort: 5000
           env:
